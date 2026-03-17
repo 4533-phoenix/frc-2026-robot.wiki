@@ -1,3 +1,5 @@
+### [[Home]]
+
 ### Architecture
 * [[The Phoenix Architecture]]
 * [[AdvantageKit & Logging]]
