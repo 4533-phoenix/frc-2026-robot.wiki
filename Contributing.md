@@ -19,3 +19,6 @@ If you forget, the GitHub Actions CI workflow (`formatting.yml`) will fail your 
 
 ## 3. Merging
 We only merge PR's that pass all CI pipelines.
+
+# Extra Tips:
+I set up the C IDE correctly for VSCode on Windows (and Linux!). Simple press F1 and type `C/C++: Select a Configuration...` and select either RoboRIO-Windows or RoboRIO-Linux based on your platform!
