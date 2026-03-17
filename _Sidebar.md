@@ -6,7 +6,7 @@
 ### Subsystems
 * [[Drivetrain & Odometry]]
 * [[Chalkydri & Whacknet]]
-* [[Basic Subsystems]
+* [[Basic Subsystems]]
 * [[Superstructure Coordination]]
 
 ## Other
