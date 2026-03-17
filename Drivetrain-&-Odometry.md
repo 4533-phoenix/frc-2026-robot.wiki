@@ -1,4 +1,4 @@
-# Drivetrain & High-Frequency Odometry
+# Drivetrain & Odometry
 
 Our swerve drive does a lot more than just move the robot. It is responsible for hyper-accurate field localization.
 
