@@ -14,3 +14,5 @@ double a = GROUND_LINK_DISTANCE;
 double b = CRANK_ARM_LENGTH;
 double servoLengthSquared = (a*a) + (b*b) - (2*a*b * Math.cos(internalTheta));
 ```
+
+This guarantees exact physical angles regardless of the mechanical linkage non-linearities.
