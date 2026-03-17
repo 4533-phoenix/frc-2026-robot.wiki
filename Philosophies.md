@@ -1,4 +1,4 @@
-# Core Coding Philosophies
+# Philosophies
 
 When writing code for Phoenix, we adhere to a strict set of principles to ensure reliability, readability, performance, and **safety**.
 
