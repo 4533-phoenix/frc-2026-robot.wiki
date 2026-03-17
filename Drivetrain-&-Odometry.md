@@ -3,7 +3,7 @@
 Our swerve drive does a lot more than just move the robot. It is responsible for hyper-accurate field localization.
 
 ## 200Hz Spark Odometry Thread
-Standard WPILib loops run at 50Hz (every 20ms). This isn't fast enough to capture rapid wheel movements. We use a custom version of `SparkOdometryThread` (originaly by Mechanical Advantage) running at **200Hz**:
+Standard WPILib loops run at 50Hz (every 20ms). This isn't fast enough to capture rapid wheel movements. We use a custom version of `SparkOdometryThread` (originally by Mechanical Advantage) running at **200Hz**:
 * It uses a WPILib `Notifier` to run a background thread.
 * We use a custom `PrimitiveQueue` (a GC-free, lock-free array) to store timestamps, drive positions, and turn positions.
 * The main `periodic()` loop drains these queues and feeds them into the `SwerveDrivePoseEstimator` sequentially to recreate the exact path the robot took between 20ms loops.
