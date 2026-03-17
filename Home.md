@@ -1,1 +1,18 @@
-Welcome to the frc-2026-robot wiki!
+# Welcome to the Phoenix 2026 Robot Wiki!
+
+Welcome to the official documentation for **FRC Team 4533 (Phoenix)'s 2026 Robot Code**. 
+
+This wiki serves as the central knowledge base for understanding how our robot works under the hood. Our codebase is built on top of the **AdvantageKit** framework to support full log-replay and physics simulation, but we've taken it several steps further with custom native C/C++ libraries, sub-millisecond CAN interception, and a zero-allocation UDP vision pipeline.
+
+## Where to Start
+If you are new to the codebase, we recommend reading through the wiki in this order:
+1. **[[Philosophies]]**: Understand the core design principles (like the `Units` API and zero-allocation) that govern our code.
+2. **[[The Phoenix Architecture]]**: Learn about our IO interface pattern and how we separate hardware from logic.
+3. **[[Basic Subsystems]]**: Get familiar with the simpler mechanisms like the Arm, Indexer, and Climb.
+4. **[[Superstructure Coordination]]**: See how we tie all the basic subsystems together into a cohesive, automated machine.
+
+## Advanced Topics
+For advanced programmers looking to understand our custom integrations:
+* **[[Whacknet: UDP Vision Protocol]]**: How we get zero-latency vision data from our Rust coprocessor (Chalkydri).
+* **[[SparkTap: CAN Interception]]**: How we bypass Java CAN delays using shared native memory.
+* **[[Drivetrain & Odometry]]**: How our 200Hz odometry thread works.
