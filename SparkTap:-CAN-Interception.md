@@ -8,7 +8,7 @@ Querying a SparkMax for its position, velocity, voltage, and faults over the CAN
 ## How it works (`sparktap.c`)
 1. **HAL Stream Sessions:** We open a low-level WPILib `HAL_CAN_ReadStreamSession` to listen to all CAN frames silently in a real-time C++ background thread (`SCHED_FIFO`).
 2. **Lock-Free Memory Map:** When a CAN frame arrives, the C++ thread writes the data and the exact FPGA timestamp into a `CACHE_LINE` aligned memory block using C11 Atomics (`stdatomic.h`). We also write to a metadata section if it is a S0 message to keep track if the motor is still connected.
-3. **Direct ByteBuffer:** Java accesses this memory block via a `ByteBuffer.allocateDirect()` using `VarHandle` for atomic reads. There is **zero JNI overhead** to read motor data.
+3. **Direct ByteBuffer:** Java accesses this memory block via a `ByteBuffer.allocateDirect()` using `VarHandle` for atomic reads. There is **zero JNI overhead** to read motor data. The decoder is derived from URCL.
 
 ## Latency Compensation
 Because we know the exact FPGA microsecond a CAN frame was received, `MotorView.getLatencyCompensatedPosition()` extrapolates the motor's position to the *current* microsecond using its velocity and the time delta.
