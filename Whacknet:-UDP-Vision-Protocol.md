@@ -7,7 +7,7 @@ To prevent the Java Garbage Collector (GC) from causing lag spikes while parsing
 For the PhotonVision co-processor implementation, we use [4451's](https://github.com/frc4451) standard deviation math as it is reliable and simple. The implementation also does not support receiving gyro heading from the bot quite yet to improve vision accuracy. Also note that only our custom fork of PhotonVision supports Whacknet.
 
 ## Protocol Overview
-<img width="1221" height="562" alt="Whacknet Overview" src="https://github.com/user-attachments/assets/ac53d2b1-41ec-4577-9224-b1f49db384c0" />
+<img width="auto" alt="Whacknet Overview" src="https://github.com/user-attachments/assets/ac53d2b1-41ec-4577-9224-b1f49db384c0" />
 
 ## How the Native C Server Works
 Instead of reading UDP packets in Java, we spawn a `SCHED_FIFO` real-time C thread that listens on configurable port (Defaults to `7001`).
