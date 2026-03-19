@@ -1,6 +1,6 @@
 # Chalkydri & Whacknet
 
-Our vision system is split between a Rust coprocessor (**Chalkydri**) and the RoboRIO (**Whacknet**).
+Our vision system is split between a coprocessor ([**Chalkydri**](https://github.com/chalkydri/chalkydri) or [**PhotonVision**](https://github.com/4533-phoenix/photonvision/)) and the RoboRIO ([[Whacknet|Whacknet: UDP Vision Protocol]]).
 
 ## The Whacknet Native Server
 To handle high-throughput UDP packets without triggering the Java Garbage Collector, we wrote `whacknet.c`:
@@ -14,4 +14,4 @@ In `Whacknet.java`, we never create `new VisionObservation()` inside the hot loo
 * `whacknet.forEachPacket((packet) -> ...)` moves the cursor. We read `X`, `Y`, and `Rot` directly from native memory.
 
 ## Vision Backups
-If needed, we can swap out the vision pipeline with PhotonVision. We have taken and modified 4451's vision pipeline to fit inside `VisionIOPhoton.java`. There code has very clever algorithms to offload as much math as possible and provide great standard deviations and position accuracy.
+If needed, we can swap out the vision pipeline with PhotonVision. We have taken and modified 4451's vision pipeline to fit inside [`VisionIOPhoton.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/robot/subsystems/vision/VisionIOPhoton.java). Their code has very clever algorithms to offload as much math as possible and provide great standard deviations and position accuracy. (Note: This is the standard PhotonVision API, not the Whacknet one for redundancy)
