@@ -10,7 +10,7 @@ Instead of reading UDP packets in Java, we spawn a `SCHED_FIFO` real-time C thre
 2. **Kernel Timestamps:** We extract `SO_TIMESTAMPNS` from the socket control messages. This gives us the exact nanosecond the packet arrived at the roboRIO's network adapter, preventing network stack delays from ruining our latency compensation.
 3. **Lock-Free Queue:** Packets are parsed into a `VisionMeasurement` struct and pushed into a `LockFreeQueue`. This queue uses C11 atomics (`stdatomic.h`) and cache-line padding (`__attribute__((aligned(64)))`) to safely pass data to the Java thread without ever using a mutex or locking the thread.
 
-## The Java Flyweight Pattern (`Whacknet.java`)
+## The Java Flyweight Pattern ([`Whacknet.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/robot/util/Whacknet.java))
 On the Java side, we use a `ByteBuffer.allocateDirect()` to share memory with C. 
 
 To achieve **zero memory allocation**, we use the Flyweight design pattern:
