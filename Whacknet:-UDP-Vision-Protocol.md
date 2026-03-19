@@ -1,11 +1,11 @@
 # Whacknet: UDP Vision Protocol
 
-Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge between our vision coprocessor (Originally **Chalkydri**, now also **PhotonVision**) and our Java robot code.
+Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge between our vision coprocessor (Originally [**Chalkydri**](https://github.com/chalkydri/chalkydri), now also [**PhotonVision**](https://github.com/4533-phoenix/photonvision/)) and our Java robot code.
 
-To prevent the Java Garbage Collector (GC) from causing lag spikes while parsing hundreds of UDP vision packets per second, Whacknet is written heavily in C (`whacknet.c`) and uses Java Native Interface (JNI) with direct memory buffers.
+To prevent the Java Garbage Collector (GC) from causing lag spikes while parsing hundreds of UDP vision packets per second, Whacknet is written heavily in C ([`whacknet.c`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/native/c/whacknet.c)) and uses Java Native Interface (JNI) with direct memory buffers. Even though our implementation is written in C, it can be easily converted to any language.
 
 ## How the Native C Server Works
-Instead of reading UDP packets in Java, we spawn a `SCHED_FIFO` real-time C thread that listens on port `7001`.
+Instead of reading UDP packets in Java, we spawn a `SCHED_FIFO` real-time C thread that listens on configurable port (Defaults to `7001`).
 1. **Batch Receiving:** We use the Linux `recvmmsg` system call to read up to 16 UDP packets at once, drastically reducing CPU context switches.
 2. **Kernel Timestamps:** We extract `SO_TIMESTAMPNS` from the socket control messages. This gives us the exact nanosecond the packet arrived at the roboRIO's network adapter, preventing network stack delays from ruining our latency compensation.
 3. **Lock-Free Queue:** Packets are parsed into a `VisionMeasurement` struct and pushed into a `LockFreeQueue`. This queue uses C11 atomics (`stdatomic.h`) and cache-line padding (`__attribute__((aligned(64)))`) to safely pass data to the Java thread without ever using a mutex or locking the thread.
