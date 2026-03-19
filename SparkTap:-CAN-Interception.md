@@ -7,6 +7,7 @@ Querying a SparkMax for its position, velocity, voltage, and faults over the CAN
 
 ## Memory Layout
 <img width="auto" alt="Spark Memory Layout" src="https://github.com/user-attachments/assets/3ffb5718-8867-47b1-9b3c-c228f30c5fd0" />
+
 This is how we map the CAN bus to shared memory. Even if REV changes the internal data per frame this should largely remain untouched.
 
 ## How it works ([`sparktap.c`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/native/c/sparktap.c))
@@ -15,4 +16,6 @@ This is how we map the CAN bus to shared memory. Even if REV changes the interna
 3. **Direct ByteBuffer:** Java accesses this memory block via a `ByteBuffer.allocateDirect()` using `VarHandle` for atomic reads. There is **zero JNI overhead** to read motor data. The decoder is derived from URCL.
 
 ## Latency Compensation
+<img width="auto" alt="Latency Compensated Position" src="https://github.com/user-attachments/assets/0dfa7e0b-c43b-47f3-becd-8084c19ab7d9" />
+
 Because we know the exact FPGA microsecond a CAN frame was received, `MotorView.getLatencyCompensatedPosition()` extrapolates the motor's position to the *current* microsecond using its velocity and the time delta.
