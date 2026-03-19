@@ -1,6 +1,6 @@
 # Whacknet: UDP Vision Protocol
 
-Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge between our Rust-based vision coprocessor (**Chalkydri**) and our Java robot code.
+Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge between our vision coprocessor (Originally **Chalkydri**, now also **PhotonVision**) and our Java robot code.
 
 To prevent the Java Garbage Collector (GC) from causing lag spikes while parsing hundreds of UDP vision packets per second, Whacknet is written heavily in C (`whacknet.c`) and uses Java Native Interface (JNI) with direct memory buffers.
 
