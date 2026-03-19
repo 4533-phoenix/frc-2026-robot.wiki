@@ -1,6 +1,6 @@
 # Hub & Lob Aiming
 
-Aiming is handled in `Aiming.java`, which generates a `AimingResult` (Target Rotation, Distance, HasTarget).
+Aiming is handled in [`Aiming.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/robot/util/Aiming.java), which generates a `AimingResult` (Target Rotation, Distance, HasTarget).
 
 ## Two-Pass Lead Compensation
 To shoot while moving, we have to aim at where the hub *will be* relative to the robot when the game piece arrives.
