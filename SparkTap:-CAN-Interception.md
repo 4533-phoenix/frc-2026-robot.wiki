@@ -6,8 +6,8 @@
 Querying a SparkMax for its position, velocity, voltage, and faults over the CAN bus normally incurs JNI overhead and thread blocking. By the time Java gets the data, it's already stale.
 
 ## Memory Layout
+<img width="auto" alt="Spark Memory Layout" src="https://github.com/user-attachments/assets/3ffb5718-8867-47b1-9b3c-c228f30c5fd0" />
 This is how we map the CAN bus to shared memory. Even if REV changes the internal data per frame this should largely remain untouched.
-<img width="auto" alt="Spark Memory Layout" src="https://github.com/user-attachments/assets/9bdcc2b0-6c76-4157-89fe-e5dde86fda3c" />
 
 ## How it works ([`sparktap.c`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/native/c/sparktap.c))
 1. **HAL Stream Sessions:** We open a low-level WPILib `HAL_CAN_ReadStreamSession` to listen to all CAN frames silently in a real-time C++ background thread (`SCHED_FIFO`).
