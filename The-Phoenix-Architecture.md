@@ -1,6 +1,6 @@
 # The Phoenix Architecture
 
-Our 2026 robot, Phoenix, uses a highly modular, interface-driven architecture built around **AdvantageKit**. 
+Our 2026 robot, Phoenix, uses a highly modular, interface-driven architecture built around **AdvantageKit**.
 
 ## The IO Interface Pattern
 Every hardware subsystem is split into three parts:
@@ -13,7 +13,7 @@ Every hardware subsystem is split into three parts:
 This allows us to write our robot logic once and run it on the real robot, in a simulator, or via replay.
 
 ## The Superstructure Pattern
-Instead of subsystems talking directly to each other or binding complex command groups to joystick buttons, we use a central `Superstructure.java` orchestrator. 
+Instead of subsystems talking directly to each other or binding complex command groups to joystick buttons, we use a central `Superstructure.java` orchestrator.
 * It reads the global state (e.g., "Is the driver holding the shoot button?", "Where are we on the field?").
 * It manages physical interlocks (e.g., automatically stowing the arm if `climbMode` is engaged).
 * It passes targets from the vision/odometry system down to the shooter and drivetrain.

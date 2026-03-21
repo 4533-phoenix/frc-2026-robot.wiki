@@ -15,5 +15,5 @@ public static void setup() {
 ```
 
 ## Mocking Hardware
-To test subsystem logic, we create "Dummy" IO implementations. For example, in [`ShooterTest.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/test/java/frc/robot/subsystems/ShooterTest.java), we create `DummyFlywheelIO`. 
+To test subsystem logic, we create "Dummy" IO implementations. For example, in [`ShooterTest.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/test/java/frc/robot/subsystems/ShooterTest.java), we create `DummyFlywheelIO`.
 Instead of sending CAN frames, the dummy IO simply records what the subsystem *tried* to do (`lastCommandedVelocity`). We can then `assertEquals` to ensure the logic commanded the correct speed based on the simulated conditions.

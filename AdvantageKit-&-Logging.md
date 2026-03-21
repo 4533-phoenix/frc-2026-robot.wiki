@@ -25,5 +25,5 @@ We don't just log hardware inputs; we also log what the code *thinks* it should 
 * **Math/Odometry:** We use `Logger.recordOutput()` for dynamic calculations, like the output of our `Aiming` math (`Aiming/TargetRotation`) and our PathPlanner trajectories (`Odometry/Trajectory`). This lets us open AdvantageScope and visually see exactly where the robot was aiming or planning to drive!
 
 ## Replay Mode
-To run Replay Mode, change `Constants.SIM_MODE` to `Mode.REPLAY`. 
+To run Replay Mode, change `Constants.SIM_MODE` to `Mode.REPLAY`.
 In `Robot.java`, Replay Mode calls `setUseTiming(false)`. This tells the robot loop to run as fast as your computer's CPU can handle, meaning you can replay an entire 2.5-minute match in just a few seconds to verify if a code fix solved a bug!

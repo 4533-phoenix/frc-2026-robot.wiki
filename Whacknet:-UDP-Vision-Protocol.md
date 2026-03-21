@@ -15,12 +15,12 @@ Instead of reading UDP packets in Java, we spawn a `SCHED_FIFO` real-time C thre
 2. **Kernel Timestamps:** We extract `SO_TIMESTAMPNS` from the socket control messages. This gives us the exact nanosecond the packet arrived at the roboRIO's network adapter, preventing network stack delays from ruining our latency compensation.
 3. **Lock-Free Queue:** Packets are parsed into a `VisionMeasurement` struct and pushed into a `LockFreeQueue`. This queue uses C11 atomics (`stdatomic.h`) and cache-line padding (`__attribute__((aligned(64)))`) to safely pass data to the Java thread without ever using a mutex or locking the thread.
 
-## The Java Flyweight Pattern ([`Whacknet.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/robot/util/Whacknet.java))
-On the Java side, we use a `ByteBuffer.allocateDirect()` to share memory with C. 
+## The Java Flyweight Pattern ([`Whacknet.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/lib/lowlevel/Whacknet.java))
+On the Java side, we use a `ByteBuffer.allocateDirect()` to share memory with C.
 
 To achieve **zero memory allocation**, we use the Flyweight design pattern:
-* We instantiate a *single* `PacketView` object. 
-* When `forEachPacket()` is called, we simply move the internal memory offset of that single `PacketView` object to point to the next struct in the C array. 
+* We instantiate a *single* `PacketView` object.
+* When `forEachPacket()` is called, we simply move the internal memory offset of that single `PacketView` object to point to the next struct in the C array.
 * We read primitives directly out of the byte buffer (e.g., `buffer.getDouble(offset + 8)`).
 
 Because we never say `new VisionObservation()` in the hot loop, Whacknet generates **0 bytes of garbage memory**, completely eliminating GC-induced frame drops.

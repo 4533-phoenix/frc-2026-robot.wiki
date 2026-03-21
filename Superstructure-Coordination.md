@@ -1,6 +1,6 @@
 # Superstructure Coordination
 
-In many FRC codebases, subsystems talk directly to each other (e.g., the Intake tells the Indexer to spin, the Indexer tells the Shooter it has a piece). This creates spaghetti code and race conditions. 
+In many FRC codebases, subsystems talk directly to each other (e.g., the Intake tells the Indexer to spin, the Indexer tells the Shooter it has a piece). This creates spaghetti code and race conditions.
 
 Instead, we use a central **`Superstructure.java`** orchestrator.
 

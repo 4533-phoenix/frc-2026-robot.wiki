@@ -3,12 +3,12 @@
 We welcome contributions from all software team members! To ensure our code remains stable for competitions, follow this workflow:
 
 ## 1. Branching Strategy
-* **Never commit directly to `main`.** 
+* **Never commit directly to `main`.**
 * Create a branch for your feature (e.g., `feature/auto-aim`, `fix/intake-jam`).
 * *Note:* If you are at a competition, you can create a branch starting with `event` (e.g., `event/tx-district`). Our `build.gradle` contains a custom task that automatically commits your working changes on `event` branches every time you deploy to the robot, ensuring we never lose uncommitted panic-fixes!
 
 ## 2. Spotless Formatting
-We use **Spotless** to enforce a uniform code style. 
+We use **Spotless** to enforce a uniform code style.
 * Java is formatted using Google Java Format.
 * C/C++ is formatted using `clang-format`.
 Before submitting a Pull Request, run:
