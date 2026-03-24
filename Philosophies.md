@@ -19,7 +19,7 @@ When the drivers let go of the controls, **nothing should keep moving**.
 * Our `Util.isMatchMode()` checks ensure that systems like the shooter only auto-spin when we are actually in a match. If the driver drops the controller, the default commands take over, joystick inputs drop to zero, and the robot comes to a complete, safe halt.
 
 ## 4. The `Units` API (No Random Doubles!)
-A common source of bugs is passing a variable as degrees when a function expects radians, or inches instead of meters. We heavily utilize the WPILib `Units` API.
+A common source of bugs is passing a variable as degrees when a function expects radians, or inches instead of meters. We heavily utilize the WPILib `Units` API. The only exception of this is in hot loops where the overhead can not be tolerated.
 * **Bad:** `public void setDistance(double dist)` (Is it meters? Inches?)
 * **Good:** `public void setDistance(Distance dist)`
 By using objects like `Meters.of(1.5)` or `RadiansPerSecond.of(50)`, the compiler enforces unit safety.
