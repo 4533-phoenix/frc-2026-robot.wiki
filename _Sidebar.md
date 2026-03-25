@@ -15,7 +15,7 @@
 * [[Hub & Lob Aiming]]
 * [[Shooter Kinematics]]
 
-### Native Code Optimizations
+### Low-Level Optimizations
 * [[Whacknet: UDP Vision Protocol]]
 * [[SparkTap: CAN Interception]]
 
