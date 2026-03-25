@@ -16,8 +16,8 @@
 * [[Shooter Kinematics]]
 
 ### Low-Level Optimizations
-* [[Whacknet - UDP Vision Protocol]]
-* [[SparkTap - CAN Interception]]
+* [[Whacknet ‐ UDP Vision Protocol]]
+* [[SparkTap ‐ CAN Interception]]
 
 ### For Developers
 * [[Unit Testing]]
