@@ -1,26 +1,47 @@
 # Whacknet: UDP Vision Protocol
 
-Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge between our vision coprocessor (Originally [**Chalkydri**](https://github.com/chalkydri/chalkydri), now also [**PhotonVision**](https://github.com/4533-phoenix/photonvision/)) and our Java robot code.
+Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge between our vision coprocessor ([**Chalkydri**](https://github.com/chalkydri/chalkydri) or [**PhotonVision**](https://github.com/4533-phoenix/photonvision/)) and our Java robot code.
 
-To prevent the Java Garbage Collector (GC) from causing lag spikes while parsing hundreds of UDP vision packets per second, Whacknet is written heavily in C ([`whacknet.c`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/native/c/whacknet.c)) and uses Java Native Interface (JNI) with direct memory buffers. Even though our implementation is written in C, it can be easily converted to any language.
+The protocol is designed to eliminate network jitter and prevent the Java Garbage Collector (GC) from causing lag spikes while parsing hundreds of UDP vision packets per second.
 
-For the PhotonVision co-processor implementation, we use [4451's](https://github.com/frc4451) standard deviation math as it is reliable and simple. The implementation also does not support receiving gyro heading from the bot quite yet to improve vision accuracy. Also note that only our custom fork of PhotonVision supports Whacknet.
+## Protocol Evolution: Transport vs. Architecture
+
+Whacknet has evolved through two distinct phases, representing a shift from "optimizing the code" to "optimizing the system architecture."
+
+### Phase 1: Native Transport (Legacy)
+Originally, Whacknet was written as a custom C library and JNI glue. This version was a "technical flex" designed to solve the problem of unknown network latency:
+1. **Batch Receiving:** Used the Linux-specific `recvmmsg` syscall to read up to 16 packets with a single kernel transition.
+2. **Kernel Timestamps:** Extracted `SO_TIMESTAMPNS` from socket control messages (cmsgs) to get the exact nanosecond the packet hit the network card.
+3. **C11 Atomics:** Used a lock-free Single-Producer Single-Consumer (SPSC) ring buffer with cache-line alignment to pass data to Java without a mutex.
+This original implementation took a long time to develop and make working but as the protocol developed, its low level C code is no longer needed, its usefulness replaced now with a burden of maintenance. In light of this (as much as it pains me), we have pivoted to a java based implementation for a multitude of reasons.
+
+> [!NOTE]
+> The original C implementatio, has been archived. It serves as a reference for high-performance native networking on the RoboRIO.
+[View the Legacy Native C Implementation](https://github.com/4533-phoenix/whacknet-c-archive)
+
+### Phase 2: Common-Clock Synchronization (Current)
+As our coprocessor software matured, we implemented an **NTP-style Time-Sync protocol**. The coprocessor now pings the RoboRIO to calculate a clock offset, allowing it to stamp every vision packet with the **Actual FPGA capture time**.
+
+Once the data source was providing hardware-synced timestamps, the micro-optimizations of `recvmmsg` and kernel-level timestamps became redundant. We refactored the server into pure Java, gaining 100% memory safety and simulation support while maintaining our **Zero-Allocation** performance standard.
 
 ## Protocol Overview
 <img width="auto" alt="Whacknet Overview" src="https://github.com/user-attachments/assets/ac53d2b1-41ec-4577-9224-b1f49db384c0" />
 
-## How the Native C Server Works
-Instead of reading UDP packets in Java, we spawn a `SCHED_FIFO` real-time C thread that listens on configurable port (Defaults to `7001`).
-1. **Batch Receiving:** We use the Linux `recvmmsg` system call to read up to 16 UDP packets at once, drastically reducing CPU context switches.
-2. **Kernel Timestamps:** We extract `SO_TIMESTAMPNS` from the socket control messages. This gives us the exact nanosecond the packet arrived at the roboRIO's network adapter, preventing network stack delays from ruining our latency compensation.
-3. **Lock-Free Queue:** Packets are parsed into a `VisionMeasurement` struct and pushed into a `LockFreeQueue`. This queue uses C11 atomics (`stdatomic.h`) and cache-line padding (`__attribute__((aligned(64)))`) to safely pass data to the Java thread without ever using a mutex or locking the thread.
+## How the Java Server Works
+The current implementation ([`Whacknet.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/lib/lowlevel/Whacknet.java)) utilizes Java NIO to achieve C-like performance:
 
-## The Java Flyweight Pattern ([`Whacknet.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/lib/lowlevel/Whacknet.java))
-On the Java side, we use a `ByteBuffer.allocateDirect()` to share memory with C.
+1. **Dedicated Receiver Thread:** A high-priority background thread blocks on a `DatagramChannel.receive()` call. 
+2. **Direct Memory Mapping:** Instead of standard Java objects, the server reads raw bytes into a `DirectByteBuffer`. This memory exists "off-heap," meaning it is invisible to the Garbage Collector.
+3. **6-DOF Telemetry Broadcast:** To improve vision accuracy during high-speed maneuvers, Whacknet broadcasts 200Hz 6-DOF telemetry (Roll, Pitch, Yaw, and their velocities) back to the coprocessor. This allows the coprocessor to perform a **constrained PNP solve**, accounting for robot tilt and acceleration.
 
-To achieve **zero memory allocation**, we use the Flyweight design pattern:
-* We instantiate a *single* `PacketView` object.
-* When `forEachPacket()` is called, we simply move the internal memory offset of that single `PacketView` object to point to the next struct in the C array.
-* We read primitives directly out of the byte buffer (e.g., `buffer.getDouble(offset + 8)`).
+## The Java Flyweight Pattern
+To achieve **zero memory allocation** during the match, Whacknet uses the Flyweight design pattern. We never create `new VisionObservation()` inside the hot loop.
 
-Because we never say `new VisionObservation()` in the hot loop, Whacknet generates **0 bytes of garbage memory**, completely eliminating GC-induced frame drops.
+* We instantiate a *single* `PacketView` object at startup.
+* When `forEachPacket()` is called, we simply move the internal memory offset of that single `PacketView` object to point to the next struct in the direct buffer.
+* We read primitives directly out of the off-heap memory (e.g., `readBuffer.getDouble(offset + 8)`).
+
+Because we never allocate objects in the vision loop, Whacknet generates **0 bytes of garbage memory**, completely eliminating GC-induced frame drops and ensuring our vision latency remains constant from the first second of the match to the last.
+
+## Usage in Vision Subsystem
+The `VisionIOWhacknet` implementation translates these raw packets into WPILib `Pose2d` updates. Because we have the synced FPGA timestamp from the coprocessor, the `SwerveDrivePoseEstimator` can retroactively apply vision measurements to the exact moment in history the frame was captured, regardless of network or processing delays.
