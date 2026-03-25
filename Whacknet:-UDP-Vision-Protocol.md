@@ -19,13 +19,13 @@ While this implementation represented a significant research and development eff
 > The original C implementation, has been archived. It serves as a reference for high-performance native networking on the RoboRIO.
 [View the Legacy Native C Implementation](https://github.com/4533-phoenix/whacknet-c-archive)
 
+#### Legacy Protocol Overview
+<img width="auto" alt="Whacknet Overview" src="https://github.com/user-attachments/assets/ac53d2b1-41ec-4577-9224-b1f49db384c0" />
+
 ### Phase 2: Common-Clock Synchronization (Current)
 As our coprocessor software matured, we implemented an **NTP-style Time-Sync protocol**. The coprocessor now pings the RoboRIO to calculate a clock offset, allowing it to stamp every vision packet with the **Actual FPGA capture time**.
 
 Once the data source was providing hardware-synced timestamps, the micro-optimizations of `recvmmsg` and kernel-level timestamps became redundant. We refactored the server into pure Java, gaining 100% memory safety and simulation support while maintaining our **Zero-Allocation** performance standard.
-
-## Protocol Overview
-<img width="auto" alt="Whacknet Overview" src="https://github.com/user-attachments/assets/ac53d2b1-41ec-4577-9224-b1f49db384c0" />
 
 ## How the Java Server Works
 The current implementation ([`Whacknet.java`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/java/frc/lib/lowlevel/Whacknet.java)) utilizes Java NIO to achieve C-like performance:
