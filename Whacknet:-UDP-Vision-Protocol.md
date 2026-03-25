@@ -13,10 +13,10 @@ Originally, Whacknet was written as a custom C library and JNI glue. This versio
 1. **Batch Receiving:** Used the Linux-specific `recvmmsg` syscall to read up to 16 packets with a single kernel transition.
 2. **Kernel Timestamps:** Extracted `SO_TIMESTAMPNS` from socket control messages (cmsgs) to get the exact nanosecond the packet hit the network card.
 3. **C11 Atomics:** Used a lock-free Single-Producer Single-Consumer (SPSC) ring buffer with cache-line alignment to pass data to Java without a mutex.
-This original implementation took a long time to develop and make working but as the protocol developed, its low level C code is no longer needed, its usefulness replaced now with a burden of maintenance. In light of this (as much as it pains me), we have pivoted to a java based implementation for a multitude of reasons.
+While this implementation represented a significant research and development effort, the maturation of our protocol eventually rendered the native code a maintenance burden rather than a performance necessity. In light of this, we have pivoted to a Java-based implementation that prioritizes information quality over raw transport speed.
 
 > [!NOTE]
-> The original C implementatio, has been archived. It serves as a reference for high-performance native networking on the RoboRIO.
+> The original C implementation, has been archived. It serves as a reference for high-performance native networking on the RoboRIO.
 [View the Legacy Native C Implementation](https://github.com/4533-phoenix/whacknet-c-archive)
 
 ### Phase 2: Common-Clock Synchronization (Current)
