@@ -3,11 +3,19 @@
 Welcome to the official documentation for **FRC Team 4533 (Phoenix)'s 2026 Robot Code**.
 
 This wiki serves as the central knowledge base for understanding how our robot works under the hood. Our codebase is built on top of the **AdvantageKit** framework to support full log-replay and physics simulation, but we've taken it several steps further with custom native C/C++ libraries, sub-millisecond CAN interception, and a zero-allocation UDP vision pipeline. All of the code in this repository was written over the 2026 build season.
-
 ## Team Contributors
-* Drake (drakeerv) - Senior Lead Programmer - 99.61%
-* Dawson (dawson126 & Toaster68) - Sophomore Programmer - 0.37%
-* Melissa (Mel0226) - Mentor - 0.02%
+
+Our codebase represents a massive engineering effort during the 2026 season, totaling over **37,800 lines of code** added.
+
+* **Drake (`drakeerv`)** — *Senior Lead Programmer*
+    * **Contribution:** 99.61% (37,715 ++ / 24,388 --)
+    * **Focus:** **Sole Architect and Developer.** Responsible for the entire Phoenix framework, SparkTap CAN interception, Whacknet UDP pipeline, and 200Hz odometry. Authored all documentation and managed 100% of code reviews and deployments.
+* **Dawson (`dawson126` & `Toaster68`)** — *Sophomore Programmer*
+    * **Contribution:** 0.37% (139 ++ / 76 --)
+    * **Focus:** Implementation of initial intake draft and minor logic fixes.
+* **Melissa (`Mel0226`)** — *Mentor*
+    * **Contribution:** 0.02% (8 ++ / 8 --)
+    * **Focus:** Tuning of specific constant values within the codebase.
 
 ## Where to Start
 If you are new to the codebase, we recommend reading through the wiki in this order:
