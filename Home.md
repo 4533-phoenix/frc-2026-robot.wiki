@@ -26,6 +26,7 @@ If you are new to the codebase, we recommend reading through the wiki in this or
 
 ## Advanced Topics
 For advanced programmers looking to understand our custom integrations:
-* **[[Whacknet: UDP Vision Protocol]]**: How we get zero-latency vision data from our Rust coprocessor (Chalkydri).
-* **[[SparkTap: CAN Interception]]**: How we bypass Java CAN delays using shared native memory.
+* **[[Whacknet ‐ UDP Vision Protocol]]**: How we get zero-latency vision data from our Rust coprocessor (Chalkydri).
+* **[[SparkTap ‐ CAN Interception]]**: How we bypass Java CAN delays using shared native memory.
 * **[[Drivetrain & Odometry]]**: How our 200Hz odometry thread works.
+
