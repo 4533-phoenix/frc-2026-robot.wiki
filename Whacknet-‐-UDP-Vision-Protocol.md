@@ -45,3 +45,6 @@ Because we never allocate objects in the vision loop, Whacknet generates **0 byt
 
 ## Usage in Vision Subsystem
 The `VisionIOWhacknet` implementation translates these raw packets into WPILib `Pose2d` updates. Because we have the synced FPGA timestamp from the coprocessor, the `SwerveDrivePoseEstimator` can retroactively apply vision measurements to the exact moment in history the frame was captured, regardless of network or processing delays.
+
+## Benefits
+We made Whacknet to be as easily implementable as possible. You can use either part independently, sending and receiving. Receiving gives you lower CPU overhead when running with no jumps as it does ALL of the math and processing on the co-processor. If you use only the sending part, you can use a (for now) custom version of PhotonVision that support constrained solving which gives way better accuracy. If you use Whacknet with 4451's machine learning tag detector you can have extremely fast and accurate tag detentions.
