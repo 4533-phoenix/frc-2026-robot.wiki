@@ -4,7 +4,7 @@
 * [[The Phoenix Architecture]]
 * [[AdvantageKit & Logging]]
 * [[Physics Simulation]]
-* [[The Language of Intent]] 
+* [[Language of Intent]] 
 
 ### Subsystems
 * [[Drivetrain & Odometry]]
