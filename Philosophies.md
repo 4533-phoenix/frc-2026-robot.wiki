@@ -3,7 +3,7 @@
 When writing code for Phoenix, we adhere to a strict set of principles to ensure reliability, readability, performance, and **safety**.
 
 ## 1. Driver Intent is King
-We trust our drivers. The robot should try its absolute best to do exactly what the driver asks, the moment they ask it, without arbitrarily locking them out.
+We trust our drivers. The robot should try its absolute best to do exactly what the driver asks, the moment they ask it, without arbitrarily locking them out. If you want information, we go more into detail on the [[Language of Intent]] wiki page.
 * Drivers should be able to press any combination of buttons at any time, and the robot must accommodate them (e.g., driving, aiming, and spinning up the shooter simultaneously).
 * We only ignore driver input if it will physically destroy the robot (e.g., the `Superstructure` refusing to deploy the intake arm while `climbMode` is active). Otherwise, the code executes the driver's will.
 
