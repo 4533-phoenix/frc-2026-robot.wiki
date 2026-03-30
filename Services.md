@@ -4,6 +4,10 @@ In the Phoenix architecture, we make a sharp distinction between **Subsystems** 
 
 While WPILib encourages putting everything into a `Subsystem`, we found that for high-performance robots, this creates two major problems: **1-Tick Latency** and **CPU Bottlenecks**. The Service system was designed to solve both.
 
+
+> [!NOTE]
+> This concept was inspired by 4451's VirtualSubsystem which solves the same problem in a slightly different way. [View 4451's VirtualSubsystem](https://github.com/frc4451/Riptide2025/blob/main/src/main/java/frc/robot/util/VirtualSubsystem.java)
+
 ## The Problem: The Sequential Bottleneck
 Standard WPILib `Subsystem` classes run their `periodic()` methods sequentially. If you have 10 subsystems, they run one after another on a single CPU core. 
 
