@@ -57,3 +57,6 @@ Whacknet is designed as a modular system, as in, you can use the sender and rece
 *   **Low-Overhead Ingestion (Receiver):** If you only use the receiver, you benefit from significantly lower RoboRIO CPU overhead. By performing all coordinate transformations and heavy math on the coprocessor, the RoboRIO simply ingests the final result. The zero-allocation architecture ensures that even at high packet frequencies, the vision pipeline never triggers a Garbage Collection spike.
 
 By decoupling the transport layer from the processing logic, Whacknet focuses on **information quality**. It ensures that your vision data isn't just fast, but stable and accurate enough to be trusted during the most intense moments of a match.
+
+## Interpolation
+To get accurate gyro position on the co-processor, we use a Hermite Spline to precisely get the gyro when the frame was captured. You can see a video of the process [here](https://github.com/user-attachments/assets/4d6eb175-dad8-4596-98d2-8ea98822a5f3).
