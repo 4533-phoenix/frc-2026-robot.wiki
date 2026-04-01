@@ -52,11 +52,9 @@ The transition to Whacknet V2 was driven by our development of a **custom Photon
 
 Whacknet is designed as a modular system, as in, you can use the sender and receiver independently to suit your vision needs:
 
-*   **Eliminating Pose Ambiguity (Sender):** The primary benefit of the telemetry sender is enabling **constrained PNP solving** on the coprocessor. By providing the camera with real-time 6-DOF robot data (specifically tilt and pitch), the solver no longer has to "guess" the camera’s orientation. This effectively eliminates **pose flipping** and **ghosting**, issues that typically plague vision systems when tracking tags at high speeds or steep angles.
+*   **Eliminating Pose Ambiguity (Sender):** The primary benefit of the telemetry sender is enabling **constrained PNP solving** on the coprocessor. Because camera frames are captured asynchronously, the coprocessor uses a **Hermite Spline** to precisely interpolate the gyro position and velocity at the exact microsecond the frame was captured. By providing the solver with this "known" orientation, we effectively eliminate **pose flipping** and **ghosting**. 
+    *   *See the interpolation process in action here:* [Interpolation Video](https://github.com/user-attachments/assets/4d6eb175-dad8-4596-98d2-8ea98822a5f3).
 *   **Stability at Range:** Even when paired with **experimental machine learning tag detectors** that can identify tags at extreme distances, the data remains reliable. While long-distance detections are usually prone to "jumping" due to low pixel resolution, the constrained solve uses the robot's known orientation to pin the measurement down, ensuring stable and usable pose updates even from across the field.
 *   **Low-Overhead Ingestion (Receiver):** If you only use the receiver, you benefit from significantly lower RoboRIO CPU overhead. By performing all coordinate transformations and heavy math on the coprocessor, the RoboRIO simply ingests the final result. The zero-allocation architecture ensures that even at high packet frequencies, the vision pipeline never triggers a Garbage Collection spike.
 
 By decoupling the transport layer from the processing logic, Whacknet focuses on **information quality**. It ensures that your vision data isn't just fast, but stable and accurate enough to be trusted during the most intense moments of a match.
-
-## Interpolation
-To get accurate gyro position on the co-processor, we use a Hermite Spline to precisely get the gyro when the frame was captured. You can see a video of the process [here](https://github.com/user-attachments/assets/4d6eb175-dad8-4596-98d2-8ea98822a5f3).
