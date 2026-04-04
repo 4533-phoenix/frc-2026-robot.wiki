@@ -1,6 +1,6 @@
 # Services
 
-In the Phoenix architecture, we make a sharp distinction between **Subsystems** (which move hardware) and **Services** (which provide data). 
+In the Phoenix architecture, we make a sharp distinction between **Subsystems** (which move hardware) and **Services** (which provide data).
 
 While WPILib encourages putting everything into a `Subsystem`, we found that for high-performance robots, this creates two major problems: **1-Tick Latency** and **CPU Bottlenecks**. The Service system was designed to solve both.
 
@@ -9,17 +9,17 @@ While WPILib encourages putting everything into a `Subsystem`, we found that for
 > This concept was inspired by 4451's VirtualSubsystem which solves the same problem in a slightly different way. [View 4451's VirtualSubsystem](https://github.com/frc4451/Riptide2025/blob/main/src/main/java/frc/robot/util/VirtualSubsystem.java)
 
 ## The Problem: The Sequential Bottleneck
-Standard WPILib `Subsystem` classes run their `periodic()` methods sequentially. If you have 10 subsystems, they run one after another on a single CPU core. 
+Standard WPILib `Subsystem` classes run their `periodic()` methods sequentially. If you have 10 subsystems, they run one after another on a single CPU core.
 
 1. **1-Tick Latency:** If the `Vision` subsystem is registered alphabetically after the `Drive` subsystem, the Drive command will use Vision data from the *previous* loop (20ms ago) because the current loop's vision data hasn't been processed yet.
 2. **Thread Blocking:** "Heavy" tasks, like parsing a large UDP vision packet or calculating complex aiming lead-compensation, block the main thread. This prevents other code from running and can lead to loop overruns (the "Robot Loop Overrun" warning).
 
-## The Solution: The Parallel Service Block
-To solve this, we moved all "Data Providers" (Vision, PDH, Driver Controls) into a **Parallel Service Block**. These run at the very beginning of the `robotPeriodic()` loop, before the `CommandScheduler` or the `Superstructure` logic.
+## The Solution: The Sequential Service Block
+To solve this, we moved all "Data Providers" (Vision, PDH, Driver Controls) into a **Sequential Service Block**. These run at the very beginning of the `robotPeriodic()` loop, before the `CommandScheduler` or the `Superstructure` logic. Although originally designed to run in parallel, we switched to sequential execution because concurrent updates corrupted AdvantageKit's internal hash maps (causing infinite loops and 100% CPU spikes), created HAL lock contention when reading joystick states, and spawned unnecessary thread overhead that outweighed the benefits on the roboRIO.
 
 ### The Execution Flow
 Every 20ms, the robot follows this strict hierarchy:
-1. **Parallel Services (`ServiceManager.updateAll()`)**: Vision, PDH, and Controls all run simultaneously on separate CPU cores (optimized for the RoboRIO 2's dual-core processor).
+1. **Sequential Services (`ServiceManager.updateAll()`)**: Vision, PDH, and Controls all run sequentially on the main thread.
 2. **Synchronous Coordinator (`Superstructure`)**: Once all services finish, the Superstructure looks at the fresh data and decides on the robot's goal state.
 3. **Command Execution (`CommandScheduler.run()`)**: The scheduler runs logic and sets motor outputs based on the freshest decisions.
 
@@ -39,7 +39,7 @@ public abstract class BaseService implements Monitored {
 ```
 
 ### `ServiceManager.java`
-The manager uses a `parallelStream()` to execute the `update()` methods. This acts as a **Synchronous Barrier**; the robot code will wait until every single service has finished its work before allowing the `Superstructure` to proceed. This guarantees that targets and joystick inputs are **0 ticks old** when logic is evaluated.
+The manager uses a sequential loop to execute the `update()` methods. This guarantees that all required targets and joystick inputs are **0 ticks old** when logic is evaluated by the `Superstructure`. Previously, this used a `parallelStream()` to execute methods simultaneously. However, this caused severe architectural issues with AdvantageKit Thread-Safety and WPILib HAL Lock Contention on the RoboRIO. We found that the overhead of dynamic threading far outweighed the cost of reading input data synchronously!
 
 ### Automatic Performance Profiling
 Because the `ServiceManager` handles all service execution, it automatically logs how long each service takes to run in milliseconds:
