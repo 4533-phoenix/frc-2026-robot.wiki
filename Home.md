@@ -9,7 +9,7 @@ Our codebase represents a massive engineering effort during the 2026 season, tot
 
 * **Drake (`drakeerv`)** — *Senior Lead Programmer*
     * **Contribution:** 99.61% (37,715 ++ / 24,388 --)
-    * **Focus:** **Sole Architect and Developer.** Responsible for the entire Phoenix framework, SparkTap CAN interception, Whacknet UDP pipeline, and 200Hz odometry. Authored all documentation and managed 100% of code reviews and deployments.
+    * **Focus:** Responsible for the entire Phoenix framework, SparkTap CAN interception, Whacknet UDP pipeline, and 200Hz odometry. Authored all documentation and managed all code reviews and deployments.
 * **Dawson (`dawson126` & `Toaster68`)** — *Sophomore Programmer*
     * **Contribution:** 0.37% (139 ++ / 76 --)
     * **Focus:** Implementation of initial intake draft and minor logic fixes.
