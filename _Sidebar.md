@@ -16,6 +16,7 @@
 ## Other
 * [[Hub & Lob Aiming]]
 * [[Shooter Kinematics]]
+* [[Fault Management & Health Monitoring]]
 
 ### Low-Level Optimizations
 * [[Whacknet ‐ UDP Vision Protocol]]
