@@ -8,8 +8,8 @@ This wiki serves as the central knowledge base for understanding how our robot w
 Our codebase represents a massive engineering effort during the 2026 season, totaling over **37,800 lines of code** added.
 
 * **Drake (`drakeerv`)** — *Senior Lead Programmer*
-    * **Contribution:** 99.61% (37,715 ++ / 24,388 --)
-    * **Focus:** **Sole Architect and Developer.** Responsible for the entire Phoenix framework, SparkTap CAN interception, Whacknet UDP pipeline, and 200Hz odometry. Authored all documentation and managed 100% of code reviews and deployments.
+    * **Contribution:** 99.68% (43,718 ++ / 29,102 --)
+    * **Focus:** Responsible for the entire Phoenix framework, SparkTap CAN interception, Whacknet UDP pipeline, and 200Hz odometry. Authored all documentation and managed all code reviews and deployments.
 * **Dawson (`dawson126` & `Toaster68`)** — *Sophomore Programmer*
     * **Contribution:** 0.37% (139 ++ / 76 --)
     * **Focus:** Implementation of initial intake draft and minor logic fixes.
