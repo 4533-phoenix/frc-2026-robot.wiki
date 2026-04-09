@@ -11,7 +11,7 @@ Querying a SparkMax for its position, velocity, voltage, and faults over the CAN
 This is how we map the CAN bus to shared memory. Even if REV changes the internal data per frame this should largely remain untouched.
 
 ## How it works ([`sparktap.c`](https://github.com/4533-phoenix/frc-2026-robot/blob/main/src/main/native/c/sparktap.c))
-1. **HAL Stream Sessions:** We open a low-level WPILib `HAL_CAN_ReadStreamSession` to listen to all CAN frames silently in a real-time C++ background thread (`SCHED_FIFO`). We buffer up to 100 frames at a time per batch to reduce JNI/HAL kernel call overhead.
+1. **HAL Stream Sessions:** We open a low-level WPILib `HAL_CAN_ReadStreamSession` to listen to all CAN frames silently in a real-time C background thread (`SCHED_RR`). We buffer up to 100 frames at a time per batch to reduce JNI/HAL kernel call overhead. Because `SCHED_RR` is a real-time policy without an infinite lockup risk, it guarantees determinism while forcing temporal limits (via yielding) to ensure the system is not starved if the CAN bus floods.
 2. **Lock-Free Memory Map:** When a CAN frame arrives, the C++ thread writes the data and the exact FPGA timestamp into a `CACHE_LINE` aligned memory block using C11 Atomics (`stdatomic.h`). Memory payload copies bypass `memcpy` entirely using raw 64-bit (`uint64_t`) hardware assignments for maximum speed.
 3. **Direct ByteBuffer:** Java accesses this memory block via a `ByteBuffer.allocateDirect()` using `VarHandle` for atomic reads. There is **zero JNI overhead** to read motor data. The decoder is derived from URCL.
 
