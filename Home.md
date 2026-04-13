@@ -3,8 +3,8 @@
 Welcome to the official documentation for **FRC Team 4533 (Phoenix)'s 2026 Robot Code**.
 
 This wiki serves as the central knowledge base for understanding how our robot works under the hood. Our codebase is built on top of the **AdvantageKit** framework to support full log-replay and physics simulation, but we've taken it several steps further with custom native C/C++ libraries, sub-millisecond CAN interception, and a zero-allocation UDP vision pipeline. All of the code in this repository was written over the 2026 build season.
-## Team Contributors
 
+## Team Contributors
 Our codebase represents a massive engineering effort during the 2026 season, totaling over **37,800 lines of code** added.
 
 * **Drake (`drakeerv`)** — *Senior Lead Programmer*
