@@ -1,4 +1,4 @@
-![banner|690x172](upload://vCgtTusO30c8EBhsxzvmkazdVgW.png)
+<img width="100%" alt="banner" src="https://github.com/user-attachments/assets/e802814a-e7b2-404e-96e1-f943a2d7882a" />
 
 Following up on our recent post about [SparkTap (our low-latency CAN interceptor)](https://www.chiefdelphi.com/t/4533-phoenix-sparktap-bypassing-revlib-jni-for-low-latency-telemetry-and-latency-compensation/518612), we wanted to share more of our 2026 localization pipeline: **Whacknet**.
 
@@ -19,7 +19,7 @@ Whacknet wasn’t originally intended for the FRC mainstream. It was made in our
 
 However, as competition approached, Chalkydri stalled. We were fighting issues with ambiguity flipping and camera offsets that we simply ran out of time to fix. Rather than dropping the custom UDP protocol entirely, we pivoted. We adapted Whacknet to interface with a custom fork of PhotonVision to give our robot a lower-latency connection.
 
-![566304489-ac53d2b1-41ec-4577-9224-b1f49db384c0|690x317](upload://zZDtjLurGCYgOcqXmAAUJKkHCmp.png)
+<img alt="566304489-ac53d2b1-41ec-4577-9224-b1f49db384c0" src="https://github.com/user-attachments/assets/ce7cc426-d292-4f8b-8224-3873f9b7eabd" />
 <div align="center">
 <i><b>Figure 1:</b> The original protocol specification diagram.</i>
 </div>
@@ -34,7 +34,7 @@ By continuously UDP broadcasting the robot's high-frequency FPGA timestamp, yaw,
 
 To make this a reality, we couldn't just use stock PhotonVision. We had to dig into the core vision pipeline and write a custom **6DoF (Degrees of Freedom) Constrained Solver** from scratch. This custom solver takes the incoming gyro orientations and mathematically forces the pose estimation algorithms to lock in the robot's true rotation, only solving for the remaining translation axes ($X, Y, Z$).
 
-![image|655x220](upload://A8QHwzD1rR0WxstiXfnAgmzD28j.png)
+<img alt="image" src="https://github.com/user-attachments/assets/be821c6a-68a5-450f-922e-c9cc7a5f4a50" />
 <div align="center">
 <i><b>Figure 2:</b> New PhotonVision UI for camera offsets.</i>
 </div>
@@ -45,7 +45,7 @@ I didn’t have a full swerve drive at home to test this new bi-directional Cons
 
 To accurately match the RIO's gyro timestamps with the camera's frame latency, we implemented a **Quintic Hermite Spline interpolation algorithm** on the coprocessor side. This allowed the coprocessor to "rewind" the gyro's history to the exact microsecond the camera shutter opened. The result? The pose estimation was rock-solid. Even when drastically dropping the camera resolution down to 120p, the typical ambiguity flipping completely vanished.
 
-https://youtu.be/pjss0m60CJ4
+[![Watch the video](https://img.youtube.com/vi/pjss0m60CJ4/maxresdefault.jpg)](https://youtu.be/pjss0m60CJ4)
 <div align="center">
 <i><b>Figure 3:</b> The Quintic Hermite Spline "rewinding" the gyro history to the camera frame timestamp.</i>
 </div>
@@ -88,7 +88,7 @@ One of the most powerful features we implemented was the "Graceful Fallback" log
 
 We also learned a hard lesson about physical offsets. No matter how good the math is, if your camera is 1cm off in CAD, your pose will drift. Because we struggled to get accurate manual offsets, I wrote a **Camera Offset Calibrator** script (`offset_finder.py`). By spinning the robot in place on an accurate field and using least-squares optimization to compare gyro changes against vision jumps, we were able to mathematically solve for the exact physical position of our cameras.
 
-![output|690x351](upload://1qIh63trzFMOwfq2W7v6NOM6jQb.gif)
+<img alt="output" src="https://github.com/user-attachments/assets/336ebc09-10e8-44e1-97c1-f0a18f963e73" />
 <div align="center">
 <i><b>Figure 4:</b> The red bot is with constrained solve, the green is without.</i>
 </div>
