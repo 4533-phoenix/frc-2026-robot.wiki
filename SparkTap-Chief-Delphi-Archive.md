@@ -1,4 +1,4 @@
-![banner|690x172](upload://vCgtTusO30c8EBhsxzvmkazdVgW.png)
+<img width="100%" alt="banner" src="https://github.com/user-attachments/assets/b9e11fc2-7c6a-4043-ad8d-6f4950330110" />
 
 ### The Motivation
 
@@ -10,7 +10,7 @@ At high speeds, a 20ms delay means your robot’s "known" position is already in
 
 `SparkTap` is a C JNI library that "taps" into the CAN bus at the HAL level. Instead of requesting data from the motor controller, we passively listen to the status frames already being broadcast and map them directly into Java memory with microsecond-precision timestamps.
 
-![566606515-3ffb5718-8867-47b1-9b3c-c228f30c5fd0|690x259](upload://dirsqH6a9jQUVf52upkkWLIJOQB.png)
+<img alt="566606515-3ffb5718-8867-47b1-9b3c-c228f30c5fd0" src="https://github.com/user-attachments/assets/17a8a402-0341-4496-b57b-8e464749c9cc" />
 
 **GitHub Repository:** https://github.com/4533-phoenix/frc-2026-robot (See `src/main/native`)
 **Wiki page:** https://github.com/4533-phoenix/frc-2026-robot/wiki/SparkTap-%E2%80%90-CAN-Interception
@@ -35,7 +35,7 @@ $$\text{Position}_{\text{current}} = \text{Position}_{\text{frame}} + (\text{Vel
 
 This allows our odometry to reflect where the robot is **now**, not where it was when the CAN frame was packed.
 
-![566608114-0dfa7e0b-c43b-47f3-becd-8084c19ab7d9|446x500](upload://3xrlrSjSiX28JWK8d4memHFSoJ3.png)
+<img alt="566608114-0dfa7e0b-c43b-47f3-becd-8084c19ab7d9" src="https://github.com/user-attachments/assets/02ac185e-4ac9-492f-8340-4f98d505c1e1" />
 
 ---
 
