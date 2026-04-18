@@ -108,4 +108,5 @@ We also learned a hard lesson about physical offsets. No matter how good the mat
 * **Do I need to use the Whacknet Receiver and Transmitter together?** No, when we implemented the protocol in PhotonVision we specifically made it flexible and non-obtrusive. You can easily just use one of the parts independently from the other.
 
 (More coming soon)
+
 **- Team 4533 Phoenix**
