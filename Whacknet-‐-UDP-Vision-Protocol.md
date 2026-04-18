@@ -4,7 +4,11 @@ Whacknet is our custom, ultra-low-latency vision pipeline. It acts as the bridge
 
 The protocol is designed to eliminate network jitter and prevent the Java Garbage Collector (GC) from causing lag spikes while parsing hundreds of UDP vision packets per second.
 
-## Protocol Evolution: Transport vs. Architecture
+## External Resources
+
+* [Chief Delphi](https://www.chiefdelphi.com/t/4533-phoenix-whacknet-off-rio-constrained-solve-for-apriltags-zero-allocation-udp-vision/518777)
+
+## Protocol Evolution
 
 Whacknet has evolved through two distinct phases, representing a shift from "optimizing the code" to "optimizing the system architecture."
 
