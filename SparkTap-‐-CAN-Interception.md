@@ -2,6 +2,10 @@
 
 `SparkTap` is a custom C++ JNI library that bypasses the standard REVLib Java APIs to read CAN bus telemetry instantly.
 
+## External Resources
+
+* [Chief Delphi](https://www.chiefdelphi.com/t/4533-phoenix-sparktap-bypassing-revlib-jni-for-low-latency-telemetry-and-latency-compensation/518612)
+
 ## Why we built it
 Querying a SparkMax for its position, velocity, voltage, and faults over the CAN bus normally incurs JNI overhead and thread blocking. By the time Java gets the data, it's already stale.
 
