@@ -52,7 +52,7 @@ This allows us to identify exactly which data provider is slowing down our loop 
 | :--- | :--- | :--- |
 | **Base Class** | `SubsystemBase` | `BaseService` |
 | **Primary Purpose** | Actuation (Motors, Servos) | Data (Vision, Sensors, Joysticks) |
-| **Execution** | Sequential (Main Thread) | Parallel (Multi-threaded) |
+| **Execution** | Sequential (Main Thread) | Sequential (Main Thread) |
 | **Exclusivity** | Controlled by `Requirements` | Shared (Any class can read data) |
 | **Logic** | State Machines / Movement | Data Parsing / Filtering |
 
